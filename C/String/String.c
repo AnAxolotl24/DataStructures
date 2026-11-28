@@ -190,7 +190,7 @@ int string_is_palindrom(String* str){
     return 1;
 }
 
-void display_strin(String* str){
+void string_display(String* str){
     for(size_t i = 0; i < str->length; ++i){
         printf("%c", str->string[i]);
     }
@@ -199,6 +199,7 @@ void display_strin(String* str){
 
 int main(void){
     String* test = string_initialization("Hello world!");
+    string_display(test);
     string_free(test);
     return 0;
 }

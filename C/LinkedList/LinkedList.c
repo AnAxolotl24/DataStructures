@@ -154,6 +154,10 @@ void LinkedList_display(LinkedList* lst){
     printf("]\n");
 }
 
+size_t LinkedList_get_size(LinkedList* lst){
+    return lst->length;
+}
+
 int main(void){
     LinkedList* test = LinkedList_initialization();
     int a = 4;

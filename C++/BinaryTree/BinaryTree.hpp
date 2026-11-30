@@ -12,6 +12,9 @@ class TreeNode{
     public:
         TreeNode(int value);
         ~TreeNode();
+
+        bool operator==(const TreeNode& other) const;
+        bool operator!=(const TreeNode& other) const;
 };
 
 class BinaryTree{
@@ -24,22 +27,31 @@ class BinaryTree{
     public:
         BinaryTree();
         ~BinaryTree();
+        bool operator==(const BinaryTree& other) const;
+        bool operator!=(const BinaryTree& other) const;
         BinaryTree(const BinaryTree& other);
+
         void add_value(int value);
-        bool search(int value);
         void clear();
-        void display();
         bool is_empty() const;
+        bool is_full();
+
+        bool search(int value);
+        void display();
+
         int get_height() const;
         int get_size() const;
         int get_root() const;
         int get_max() const;
         int get_min() const;
+        int get_level(int value) const;
+
         int count_leaves() const;
         int count_internal_nodes() const;
         int count_nodes_at_level(int n);
-        bool is_full();
-        int get_level(int value);
+
+
+        
 };
 
 #endif

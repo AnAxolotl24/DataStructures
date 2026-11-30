@@ -29,11 +29,83 @@ class Matrix{
             return mat[y + x*column];
         }
 
+        void clear(){
+            for(unsigned int i = 0; i < row * column; ++i){
+                mat[i] = 0;
+            }
+        }
+
+        void identity(){
+            for(unsigned int i = 0; i < column; ++i){
+                for(unsigned int j = 0; j < row; ++j){
+                    mat[j + i * column] = (i==j);
+                }
+            }
+        }
+
+        int trace(){
+            if(row != column){
+                std::cout << "Trace is undefined for rectangular matrix\n";
+                return -1;
+            }
+            int acc = 0;
+            for(unsigned int i = 0; i < row; ++i){
+                acc += mat[i + i*row];
+            }
+            return acc;
+        }
+
+        Matrix operator+(const Matrix& other) const{
+            if((row != other.row) || (column != other.column)){
+                std::cout << "Error : cannot add, matrix have different dimensions\n";
+                exit(EXIT_FAILURE);
+            }
+            Matrix res(row, column);
+            for(unsigned int i = 0; i < row * column; ++i){
+                res.mat[i] = other.mat[i] + mat[i];
+            }
+            return res;
+        }
+
+        Matrix& operator+=(const Matrix& other){
+            if((row != other.row) || (column != other.column)){
+                std::cout << "Error : cannot add, matrix have different dimensions\n";
+                exit(EXIT_FAILURE);
+            }
+            for(unsigned int i = 0; i < row * column; ++i){
+                mat[i] += other.mat[i];
+            }
+            return *this;
+        }
+
+        Matrix operator-(const Matrix& other) const{
+            if((row != other.row) || (column != other.column)){
+                std::cout << "Error : cannot substract, matrix have different dimensions\n";
+                exit(EXIT_FAILURE);
+            }
+            Matrix res(row, column);
+            for(unsigned int i = 0; i < row * column; ++i){
+                res.mat[i] = mat[i] - other.mat[i];
+            }
+            return res;
+        }
+
+        Matrix& operator-=(const Matrix& other){
+            if((row != other.row) || (column != other.column)){
+                std::cout << "Error : cannot substract, matrix have different dimensions\n";
+                exit(EXIT_FAILURE);
+            }
+            for(unsigned int i = 0; i < row * column; ++i){
+                mat[i] -= other.mat[i];
+            }
+            return *this;
+        }
+
         void display(){
             for(unsigned int i = 0; i < row; ++i){
                 std::cout << "|";
                 for(unsigned int j = 0; j < column - 1; ++j){
-                    std::cout << get(i, j) << " ";
+                    std::cout << mat[j + i*column] << " ";
                 }
                 std::cout << get(i, column - 1);
                 std::cout << "|";
@@ -41,16 +113,12 @@ class Matrix{
             }
         }
 
-        
 };
 
 
 int main(void){
     Matrix test(3, 3);
-    test.set_at(0, 0, 1);
-    test.set_at(1, 1, 1);
-    test.set_at(2, 2, 1);
+    test.clear();
     test.display();
-    std::cout << "Hello world!" << std::endl;
     return 0;
 }

@@ -11,6 +11,8 @@ typedef struct DArray{
 } DArray;
 
 DArray* initialize_array();
+void free_arr(DArray* darr);
+void free_dynamic_arr(DArray* darr);
 void resize_array(DArray* darr);
 int get_arr_val(DArray* darr, size_t k);
 int get_first_arr(DArray* darr);
@@ -28,7 +30,6 @@ void clear(DArray* darr);
 int* get_data_arr(DArray* darr);
 void reserve(DArray* darr, size_t n);
 void shrink_to_fit_arr(DArray* darr);
-void free_arr(DArray* darr);
 void print_arr(DArray* darr);
 int is_similar(DArray* darr1, DArray* darr2);
 

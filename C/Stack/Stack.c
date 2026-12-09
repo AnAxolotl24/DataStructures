@@ -1,14 +1,13 @@
 #include "Stack.h"
 
-Stack* initialize_stack(){
+Stack* stack_initialize(){
     Stack* res = (Stack*)malloc(sizeof(Stack));
     res->size = 0;
     res->head = NULL;
-    res->tail = NULL;
     return res;
 }
 
-void empty_stack(Stack* stk){
+void stack_empty(Stack* stk){
     Node* curr = stk->head;
     Node* prec = NULL;
     while(curr != NULL){
@@ -18,7 +17,6 @@ void empty_stack(Stack* stk){
     }
     stk->size = 0;
     stk->head = NULL;
-    stk->tail = NULL;
 }
 
 size_t stack_size(Stack* stk){
@@ -68,7 +66,7 @@ void stack_print(Stack* stk){
     printf("%d}\n", curr->val);
 }
 
-int is_same_stack(Stack* stk1, Stack* stk2){
+int stack_is_same(Stack* stk1, Stack* stk2){
     if(stk1 == stk2){
         return 1;
     }
@@ -87,7 +85,7 @@ int is_same_stack(Stack* stk1, Stack* stk2){
     return 1;
 }
 
-void free_stack(Stack* stk){
-    empty_stack(stk);
+void stack_free(Stack* stk){
+    stack_empty(stk);
     free(stk);
 }

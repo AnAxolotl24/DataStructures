@@ -12,18 +12,17 @@ typedef struct Node{
 typedef struct Stack{
     size_t size;
     Node* head;
-    Node* tail;
 } Stack;
 
-Stack* initialize_stack();
-void empty_stack(Stack* stk);
+Stack* stack_initialize();
+void stack_empty(Stack* stk);
 size_t stack_size(Stack* stk);
 int stack_head(Stack* stk);
 void stack_push(Stack* stk, int value);
 void stack_pop(Stack* stk);
 int stack_is_empty(Stack* stk);
 void stack_print(Stack* stk);
-int is_same_stack(Stack* stk1, Stack* stk2);
-void free_stack(Stack* stk);
+int stack_is_same(Stack* stk1, Stack* stk2);
+void stack_free(Stack* stk);
 
 #endif

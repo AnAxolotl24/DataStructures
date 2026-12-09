@@ -3,7 +3,7 @@
 DArray* initialize_array(){
     DArray* res = (DArray*)malloc(sizeof(DArray));
     if(res == NULL){
-        fprintf(stderr, "Error : DArray initialization failed\n");
+        fprintf(stderr, "Error : couldn't initialize DArray, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     res->arr = (int*)malloc(sizeof(int) * 8);

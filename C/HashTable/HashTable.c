@@ -162,7 +162,7 @@ int hashtable_get(HashTable* hash, char* key){
     exit(EXIT_FAILURE);
 }
 
-void display_string(char* str){
+static void display_string(char* str){
     size_t i = 0;
     while(str[i] != '\0'){
         printf("%c", str[i]);
@@ -171,7 +171,7 @@ void display_string(char* str){
     printf("\n");
 }
 
-void display_linked_list(Entry* first){
+static void display_linked_list(Entry* first){
     Entry* curr = first;
     while(curr != NULL){
         printf("(");

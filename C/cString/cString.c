@@ -1,13 +1,6 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include "cString.h"
 
-
-typedef struct String{
-    char* string;
-    size_t length;
-} String;
-
-String* string_initialization(char* str){
+cString* cString_initialization(char* str){
     if(str == NULL){
         fprintf(stderr, "Error : cannot initialize string, passed argument is NULL\n");
         exit(EXIT_FAILURE);
@@ -20,7 +13,7 @@ String* string_initialization(char* str){
         fprintf(stderr, "Error : cannot initialise empty string\n");
         exit(EXIT_FAILURE);
     }
-    String* res = (String*)malloc(sizeof(*res));
+    cString* res = (cString*)malloc(sizeof(*res));
     if(res == NULL){
         fprintf(stderr, "Error : string structure allocation failed due to memory alloction failing");
         exit(EXIT_FAILURE);
@@ -38,12 +31,14 @@ String* string_initialization(char* str){
     return res;
 }
 
-void string_free(String* str){
-    free(str->string);
+void cString_free(cString* str){
+    if(str->string != NULL){
+        free(str->string);
+    }
     free(str);
 }
 
-void string_copy(String* str1, String* str2){
+void cString_copy(cString* str1, cString* str2){
     if(str1 == NULL ||str2 == NULL){
         fprintf(stderr, "Error : couldn't copy string, one of the argument is NULL\n");
         exit(EXIT_FAILURE);
@@ -54,7 +49,7 @@ void string_copy(String* str1, String* str2){
         exit(EXIT_FAILURE);
     }
     for(size_t i = 0; i < str2->length; ++i){
-        tmp[i] = str2->string[i] + 1;
+        tmp[i] = str2->string[i];
     }
     tmp[str2->length] = '\0';
     free(str1->string);
@@ -62,7 +57,7 @@ void string_copy(String* str1, String* str2){
     str1->length = str2->length;
 }
 
-void string_replace(String* str, char* rep){
+void cString_replace(cString* str, char* rep){
     if(str == NULL || rep == NULL){
         fprintf(stderr, "Error : can't replace string, one of the argument is NULL\n");
         exit(EXIT_FAILURE);
@@ -88,7 +83,7 @@ void string_replace(String* str, char* rep){
     str->string = tmp;
 }
 
-int string_is_similar(String* str1, String* str2){
+int cString_is_similar(cString* str1, cString* str2){
     if(str1 == NULL ||str2 == NULL){
         fprintf(stderr, "Error : cannot compare strings, one of the argument is NULL\n");
         exit(EXIT_FAILURE);
@@ -107,7 +102,7 @@ int string_is_similar(String* str1, String* str2){
     return 1;
 }
 
-size_t string_get_length(String* str){
+size_t cString_get_length(cString* str){
     if(str == NULL){
         fprintf(stderr, "Error : can't get string length, argument is NULL\n");
         exit(EXIT_FAILURE);
@@ -115,7 +110,7 @@ size_t string_get_length(String* str){
     return str->length;
 }
 
-char* string_get_str(String* str){
+char* cString_get_str(cString* str){
     if(str == NULL){
         fprintf(stderr, "Error : can't get string, argument is NULL\n");
         exit(EXIT_FAILURE);
@@ -123,15 +118,15 @@ char* string_get_str(String* str){
     return str->string;
 }
 
-int string_is_empty(String* str){
+int cString_is_empty(cString* str){
     if(str == NULL){
         fprintf(stderr, "Error : cannot check if string is empty, argument given is NULL\n");
         exit(EXIT_FAILURE);
     }
-    return str->length == 0;
+    return (str->length == 0) || (str->string == NULL);
 }
 
-char string_get_at(String* str, size_t k){
+char cString_get_at(cString* str, size_t k){
     if(str == NULL){
         fprintf(stderr, "Error : cannot get character at position k=%lld, argument given is NULL\n", k);
         exit(EXIT_FAILURE);
@@ -143,7 +138,7 @@ char string_get_at(String* str, size_t k){
     return str->string[k];
 }
 
-void string_caesar(String* str, int n){
+void cString_caesar(cString* str, int n){
     if(str == NULL){
         fprintf(stderr,"Error : cannot apply caesar, string given is NULL\n");
         exit(EXIT_FAILURE);
@@ -176,7 +171,7 @@ void string_caesar(String* str, int n){
     }
 }
 
-int string_is_palindrom(String* str){
+int cString_is_palindrom(cString* str){
     if(str == NULL){
         fprintf(stderr,"Error : cannot check if it is palindrome, string given is NULL\n");
         exit(EXIT_FAILURE);
@@ -190,16 +185,9 @@ int string_is_palindrom(String* str){
     return 1;
 }
 
-void string_display(String* str){
+void cString_display(cString* str){
     for(size_t i = 0; i < str->length; ++i){
         printf("%c", str->string[i]);
     }
     printf("\n");
-}
-
-int main(void){
-    String* test = string_initialization("Hello world!");
-    string_display(test);
-    string_free(test);
-    return 0;
 }

@@ -26,8 +26,6 @@ void hashtable_insert(HashTable* hash, char* key, int value);
 void hashtable_incr(HashTable* hash, char* key);
 void hashtable_decr(HashTable* hash, char* key);
 int hashtable_get(HashTable* hash, char* key);
-void display_string(char* str);
-void display_linked_list(Entry* first);
 void hashtable_display(HashTable* hash);
 void free_entry(Entry* first);
 void hashtable_free(HashTable* hash);

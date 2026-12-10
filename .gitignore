@@ -3,3 +3,4 @@ main.c
 main.cpp
 compilation.txt
 *.code-workspace
+lib

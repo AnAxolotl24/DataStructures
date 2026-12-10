@@ -1,23 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef enum DataType{
-    INT,
-    CHAR,
-    FLOAT,
-} DataType;
-
-typedef struct ListNode{
-    void* val;
-    DataType type;
-    struct ListNode* next;
-} ListNode;
-
-typedef struct LinkedList{
-    ListNode* head;
-    ListNode* tail;
-    size_t length;
-}LinkedList;
+#include "LinkedList.h"
 
 LinkedList* LinkedList_initialization(){
     LinkedList* res = (LinkedList*)malloc(sizeof(LinkedList));
@@ -38,7 +19,7 @@ void LinkedList_free(LinkedList* lst){
     free(lst);
 }
 
-ListNode* node_int(int* value){
+static ListNode* node_int(int* value){
     ListNode* node = (ListNode*)malloc(sizeof(*node));
     if(node == NULL){
         fprintf(stderr, "Error : cannot make node, memory allocation failed\n");
@@ -56,7 +37,7 @@ ListNode* node_int(int* value){
     return node;
 }
 
-ListNode* node_char(char* value){
+static ListNode* node_char(char* value){
     ListNode* node = (ListNode*)malloc(sizeof(*node));
     if(node == NULL){
         fprintf(stderr, "Error : cannot make node, memory allocation failed\n");
@@ -74,7 +55,7 @@ ListNode* node_char(char* value){
     return node;
 }
 
-ListNode* node_float(float* value){
+static ListNode* node_float(float* value){
     ListNode* node = (ListNode*)malloc(sizeof(*node));
     if(node == NULL){
         fprintf(stderr, "Error : cannot make node, memory allocation failed\n");
@@ -92,7 +73,7 @@ ListNode* node_float(float* value){
     return node;
 }
 
-void LinkedList_addend(void* value, DataType type, LinkedList* lst){
+void LinkedList_addend(LinkedList* lst, void* value, Type type){
     ListNode* res = NULL;
     switch(type){
         case INT:
@@ -108,12 +89,18 @@ void LinkedList_addend(void* value, DataType type, LinkedList* lst){
             fprintf(stderr, "Error : cannot add to list, type is not supported \n");
             exit(EXIT_FAILURE);
     }
-    lst->tail->next = res;
-    lst->tail = res;
+    if(lst->tail != NULL){
+        lst->tail->next = res;
+        lst->tail = res;
+    }else{
+        lst->head = res;
+        lst->tail = res;
+    }
+    
     ++lst->length;
 }
 
-void LinkedList_addfirst(void* value, DataType type, LinkedList* lst){
+void LinkedList_addfirst(LinkedList* lst, void* value, Type type){
     ListNode* res = NULL;
     switch(type){
         case INT:
@@ -158,6 +145,41 @@ size_t LinkedList_get_size(LinkedList* lst){
     return lst->length;
 }
 
+static int node_is_similar(ListNode* node1, ListNode* node2){
+    if(node1->type != node2->type){
+        return 0;
+    }else{
+        switch(node1->type){
+            case INT:
+                return ((*(int*)node1->val) == (*(int*)node2->val));
+            case CHAR:
+                return ((*(char*)node1->val) == (*(char*)node2->val));
+            case FLOAT:
+                return ((*(float*)node1->val) == (*(float*)node2->val));
+            default:
+                fprintf(stderr, "Error : couldn't compare node, datatype is not supported\n");
+                return 0;
+        }
+    }
+}
+
+int LinkedList_is_similar(LinkedList* lst1, LinkedList* lst2){
+    if(lst1->length != lst2->length){
+        return 0;
+    }
+    ListNode* curr1 = lst1->head;
+    ListNode* curr2 = lst2->head;
+    while(curr1 != NULL && curr2 != NULL){
+        if(!node_is_similar(curr1, curr2)){
+            return 0;
+        }
+        curr1 = curr1->next;
+        curr2 = curr2->next;
+    }
+    return (curr1 == curr2);
+}
+
+/*
 int main(void){
     LinkedList* test = LinkedList_initialization();
     int a = 4;
@@ -172,3 +194,4 @@ int main(void){
     LinkedList_free(test);
     return 0;
 }
+*/

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "Types.h"
 #include <assert.h>
 
 void test_size_of(){
@@ -15,6 +15,6 @@ void test_size_of(){
 
 int main(void){
     test_size_of();
-    printf("All 'types' library test completed\n");
+    printf("All 'Types' library tests Passed\n");
     return 0;
 }

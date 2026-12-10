@@ -140,6 +140,14 @@ void hashtable_insert(HashTable* hash, char* key, int value){
     }
 }
 
+void hashtable_incr(HashTable* hash, char* key){
+    hashtable_insert(hash, key, (hashtable_get(hash, key) + 1));
+}
+
+void hashtable_decr(HashTable* hash, char* key){
+    hashtable_insert(hash, key, (hashtable_get(hash, key) - 1));
+}
+
 int hashtable_get(HashTable* hash, char* key){
     size_t index = hash_division(key, hash->length);
     Entry* curr = hash->arr[index];
@@ -149,7 +157,8 @@ int hashtable_get(HashTable* hash, char* key){
         }
         curr = curr->next;
     }
-    printf("Error : key has no initialized value\n");
+    printf("Error : key has no initialized value for key=");
+    display_string(key);
     exit(EXIT_FAILURE);
 }
 
@@ -159,6 +168,7 @@ void display_string(char* str){
         printf("%c", str[i]);
         ++i;
     }
+    printf("\n");
 }
 
 void display_linked_list(Entry* first){
@@ -242,6 +252,15 @@ void hashtable_remove(HashTable* hash, char* key){
     }
 }
 
+void hashtable_clear(HashTable* hash){
+    Entry* curr = NULL;
+    for(size_t i = 0; i < hash->length; ++i){
+        curr = hash->arr[i];
+        hash->arr[i] = NULL;
+        free(curr);
+    }
+}
+
 void count_linked_list_length(Entry* head, size_t* acc){
     Entry* curr = head;
     while(curr != NULL){
@@ -259,6 +278,7 @@ float hashtable_get_load_factor(HashTable* hash){
     return (float)n_elem/total;
 }
 
+/*
 int main(void){
     HashTable* htbl = initialize_hashtable(103);
     hashtable_insert(htbl, "insert", 2);
@@ -279,3 +299,4 @@ int main(void){
     hashtable_free(htbl);
     return 0;
 }
+*/

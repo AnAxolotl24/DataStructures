@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 
-typedef enum type{
+typedef enum Type{
     INT,
     UINT,
     INT8,
@@ -18,8 +18,8 @@ typedef enum type{
     DOUBLE,
     CHAR,
     BOOL,
-} type;
+} Type;
 
-int size_of(type t);
+int size_of(Type t);
 
 #endif

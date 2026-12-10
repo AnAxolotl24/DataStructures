@@ -1,6 +1,6 @@
 #include "types.h"
 
-int size_of(type t){
+int size_of(Type t){
     switch(t){
         case INT:
             return sizeof(int);

@@ -4,9 +4,9 @@
 #include "Stack.h"
 
 void test_similar(){
-    Stack* test1 = initialize_stack();
-    Stack* test2 = initialize_stack();
-    Stack* test3 = initialize_stack();
+    Stack* test1 = stack_initialize();
+    Stack* test2 = stack_initialize();
+    Stack* test3 = stack_initialize();
     stack_push(test1, 2);
     stack_push(test2, 2);
     stack_push(test1, 6);
@@ -24,7 +24,7 @@ void test_similar(){
 }
 
 void test_empty_stack(){
-    Stack* test = initialize_stack();
+    Stack* test = stack_initialize();
     stack_push(test, 1);
     stack_push(test, 2);
     stack_push(test, 3);
@@ -36,7 +36,7 @@ void test_empty_stack(){
 }
 
 void test_stack_size(){
-    Stack* test = initialize_stack();
+    Stack* test = stack_initialize();
     stack_push(test, 5);
     stack_push(test, 4);
     stack_push(test, 3);
@@ -50,7 +50,7 @@ void test_stack_size(){
 }
 
 void test_stack_head(){
-    Stack* test = initialize_stack();
+    Stack* test = stack_initialize();
     stack_push(test, 1);
     assert(stack_head(test) == 1);
     
@@ -60,7 +60,7 @@ void test_stack_head(){
 }
 
 void test_stack_pop(){
-    Stack* test = initialize_stack();
+    Stack* test = stack_initialize();
     stack_push(test, 25);
     stack_push(test, 50);
     assert(stack_head(test) == 50 && stack_size(test) == 2);
@@ -71,7 +71,7 @@ void test_stack_pop(){
 }
 
 void test_stack_is_empty(){
-    Stack* test = initialize_stack();
+    Stack* test = stack_initialize();
     assert(stack_is_empty(test) == 1);
 
     stack_push(test, 5);
@@ -93,6 +93,6 @@ int main(void){
     test_stack_head();
     test_stack_pop();
     test_stack_is_empty();
-    printf("All stack test passed\n");
+    printf("All 'stack' library tests passed\n");
     return 0;
 }

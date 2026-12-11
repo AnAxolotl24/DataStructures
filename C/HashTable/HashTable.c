@@ -187,7 +187,6 @@ static void display_linked_list(Entry* first){
     }
 }
 
-
 int hashtable_get(HashTable* hash, char* key){
     size_t index = hash_division(key, hash->length);
     Entry* curr = hash->arr[index];

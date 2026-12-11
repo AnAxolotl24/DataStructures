@@ -171,7 +171,7 @@ void cString_caesar(cString* str, int n){
     }
 }
 
-int cString_is_palindrom(cString* str){
+int cString_is_palindrome(cString* str){
     if(str == NULL){
         fprintf(stderr,"Error : cannot check if it is palindrome, string given is NULL\n");
         exit(EXIT_FAILURE);

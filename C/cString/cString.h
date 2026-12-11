@@ -19,7 +19,7 @@ char* cString_get_str(cString* str);
 int cString_is_empty(cString* str);
 char cString_get_at(cString* str, size_t k);
 void cString_caesar(cString* str, int n);
-int cString_is_palindrom(cString* str);
+int cString_is_palindrome(cString* str);
 void cString_display(cString* str);
 
 #endif

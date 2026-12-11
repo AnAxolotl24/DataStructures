@@ -16,6 +16,8 @@ typedef struct HashTable{
 } HashTable;
 
 HashTable* initialize_hashtable(size_t len);
+void free_entry(Entry* first);
+void hashtable_free(HashTable* hash);
 size_t pow_rec(size_t x, size_t n);
 size_t hash_division(char* key, size_t len);
 int power_of_2_of_uint(size_t x);
@@ -27,14 +29,11 @@ void hashtable_incr(HashTable* hash, char* key);
 void hashtable_decr(HashTable* hash, char* key);
 int hashtable_get(HashTable* hash, char* key);
 void hashtable_display(HashTable* hash);
-void free_entry(Entry* first);
-void hashtable_free(HashTable* hash);
 int hashtable_is_empty(HashTable* hash);
 int hashtable_get_size(HashTable* hash);
 int hashtable_contains(HashTable* hash, char* key);
 void hashtable_remove(HashTable* hash, char* key);
 void hashtable_clear(HashTable* hash);
-void count_linked_list_length(Entry* head, size_t* acc);
 float hashtable_get_load_factor(HashTable* hash);
 
 #endif

@@ -18,6 +18,25 @@ HashTable* initialize_hashtable(size_t len){
     return res;
 }
 
+void free_entry(Entry* first){
+    Entry* curr = first;
+    Entry* prev = NULL;
+    while(curr != NULL){
+        prev = curr;
+        curr = curr->next;
+        free(prev->key);
+        free(prev);
+    }
+}
+
+void hashtable_free(HashTable* hash){
+    for(size_t i = 0; i < hash->length; ++i){
+        free_entry(hash->arr[i]);
+    }
+    free(hash->arr);
+    free(hash);
+}
+
 size_t pow_rec(size_t x, size_t n){
     if(n == 0){
         return 1;
@@ -148,20 +167,6 @@ void hashtable_decr(HashTable* hash, char* key){
     hashtable_insert(hash, key, (hashtable_get(hash, key) - 1));
 }
 
-int hashtable_get(HashTable* hash, char* key){
-    size_t index = hash_division(key, hash->length);
-    Entry* curr = hash->arr[index];
-    while(curr != NULL){
-        if(is_same_string(curr->key, key)){
-            return curr->value;
-        }
-        curr = curr->next;
-    }
-    printf("Error : key has no initialized value for key=");
-    display_string(key);
-    exit(EXIT_FAILURE);
-}
-
 static void display_string(char* str){
     size_t i = 0;
     while(str[i] != '\0'){
@@ -182,31 +187,27 @@ static void display_linked_list(Entry* first){
     }
 }
 
+
+int hashtable_get(HashTable* hash, char* key){
+    size_t index = hash_division(key, hash->length);
+    Entry* curr = hash->arr[index];
+    while(curr != NULL){
+        if(is_same_string(curr->key, key)){
+            return curr->value;
+        }
+        curr = curr->next;
+    }
+    printf("Error : key has no initialized value for key=");
+    display_string(key);
+    exit(EXIT_FAILURE);
+}
+
 void hashtable_display(HashTable* hash){
     printf("{");
     for(size_t i = 0; i < hash->length; ++i){
         display_linked_list(hash->arr[i]);
     }
     printf("}\n");
-}
-
-void free_entry(Entry* first){
-    Entry* curr = first;
-    Entry* prev = NULL;
-    while(curr != NULL){
-        prev = curr;
-        curr = curr->next;
-        free(prev->key);
-        free(prev);
-    }
-}
-
-void hashtable_free(HashTable* hash){
-    for(size_t i = 0; i < hash->length; ++i){
-        free_entry(hash->arr[i]);
-    }
-    free(hash->arr);
-    free(hash);
 }
 
 int hashtable_is_empty(HashTable* hash){
@@ -257,11 +258,11 @@ void hashtable_clear(HashTable* hash){
     for(size_t i = 0; i < hash->length; ++i){
         curr = hash->arr[i];
         hash->arr[i] = NULL;
-        free(curr);
+        free_entry(curr);
     }
 }
 
-void count_linked_list_length(Entry* head, size_t* acc){
+static void count_linked_list_length(Entry* head, size_t* acc){
     Entry* curr = head;
     while(curr != NULL){
         ++(*acc);

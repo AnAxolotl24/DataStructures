@@ -92,7 +92,7 @@ size_t hash_multiplication(char* key, size_t len){
 
 }
 
-char* duplicate_key(char* key){
+char* hashtable_duplicate_key(char* key){
     size_t len = 0;
     size_t i = 0;
     while(key[i] != '\0'){
@@ -131,7 +131,7 @@ void hashtable_insert(HashTable* hash, char* key, int value){
             exit(EXIT_FAILURE);
         }
         res->value = value;
-        res->key = duplicate_key(key);
+        res->key = hashtable_duplicate_key(key);
         res->next = NULL;
         hash->arr[index] = res;
     }else{
@@ -153,7 +153,7 @@ void hashtable_insert(HashTable* hash, char* key, int value){
             exit(EXIT_FAILURE);
         }
         res->value = value;
-        res->key = duplicate_key(key);
+        res->key = hashtable_duplicate_key(key);
         res->next = NULL;
         curr->next = res;
     }
@@ -173,7 +173,6 @@ static void display_string(char* str){
         printf("%c", str[i]);
         ++i;
     }
-    printf("\n");
 }
 
 static void display_linked_list(Entry* first){
@@ -278,7 +277,7 @@ float hashtable_get_load_factor(HashTable* hash){
     return (float)n_elem/total;
 }
 
-/*
+
 int main(void){
     HashTable* htbl = initialize_hashtable(103);
     hashtable_insert(htbl, "insert", 2);
@@ -299,4 +298,3 @@ int main(void){
     hashtable_free(htbl);
     return 0;
 }
-*/

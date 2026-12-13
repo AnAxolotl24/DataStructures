@@ -14,6 +14,13 @@ typedef struct Stack{
     Node* head;
 } Stack;
 
+typedef struct arr_Stack{
+    int* stack;
+    size_t index;
+    size_t size;
+    size_t capacity;
+}
+
 Stack* stack_initialize();
 void stack_empty(Stack* stk);
 size_t stack_size(Stack* stk);

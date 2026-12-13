@@ -2,8 +2,29 @@
 
 Stack* stack_initialize(){
     Stack* res = (Stack*)malloc(sizeof(Stack));
+    if(res == NULL){
+        fprintf(stderr, "Error : couldn't initialize stack, memory allocation failed\n");
+        exit(EXIT_FAILURE);
+    }
     res->size = 0;
     res->head = NULL;
+    return res;
+}
+
+arr_Stack* arr_stack_initialize(){
+    arr_Stack* res = (arr_Stack*)malloc(sizeof(arr_Stack));
+    if(res == NULL){
+        fprintf(stderr, "Error : couldn't initialize stack, memory allocation failed\n");
+        exit(EXIT_FAILURE);
+    }
+    res->stack = (int*)malloc(sizeof(int)*8);
+    if(res->stack == NULL){
+        fprintf(stderr, "Error : couldn't initialize stack, memory allocation failed\n");
+        exit(EXIT_FAILURE);
+    }
+    res->capacity = 8;
+    res->size = 0;
+    res->index = 0;
     return res;
 }
 

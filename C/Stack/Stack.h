@@ -19,7 +19,7 @@ typedef struct arr_Stack{
     size_t index;
     size_t size;
     size_t capacity;
-}
+} arr_Stack;
 
 Stack* stack_initialize();
 void stack_empty(Stack* stk);

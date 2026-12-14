@@ -29,6 +29,9 @@ arr_Stack* arr_stack_initialize(){
 }
 
 void arr_stack_free(arr_Stack* stk){
+    if(stk == NULL){
+        return;
+    }
     free(stk->stack);
     free(stk);
 }

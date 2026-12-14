@@ -28,6 +28,11 @@ arr_Stack* arr_stack_initialize(){
     return res;
 }
 
+void arr_stack_free(arr_Stack* stk){
+    free(stk->stack);
+    free(stk);
+}
+
 void stack_empty(Stack* stk){
     Node* curr = stk->head;
     Node* prec = NULL;

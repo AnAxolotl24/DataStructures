@@ -1,7 +1,7 @@
-#include "Stack.h"
+#include "NodeStack.h"
 
-Stack* stack_initialize(){
-    Stack* res = (Stack*)malloc(sizeof(Stack));
+LinkedStack* linkedstack_initialize(){
+    LinkedStack* res = malloc(sizeof(LinkedStack));
     if(res == NULL){
         fprintf(stderr, "Error : couldn't initialize stack, memory allocation failed\n");
         exit(EXIT_FAILURE);
@@ -11,34 +11,9 @@ Stack* stack_initialize(){
     return res;
 }
 
-arr_Stack* arr_stack_initialize(){
-    arr_Stack* res = (arr_Stack*)malloc(sizeof(arr_Stack));
-    if(res == NULL){
-        fprintf(stderr, "Error : couldn't initialize stack, memory allocation failed\n");
-        exit(EXIT_FAILURE);
-    }
-    res->stack = (int*)malloc(sizeof(int)*8);
-    if(res->stack == NULL){
-        fprintf(stderr, "Error : couldn't initialize stack, memory allocation failed\n");
-        exit(EXIT_FAILURE);
-    }
-    res->capacity = 8;
-    res->size = 0;
-    res->index = 0;
-    return res;
-}
-
-void arr_stack_free(arr_Stack* stk){
-    if(stk == NULL){
-        return;
-    }
-    free(stk->stack);
-    free(stk);
-}
-
-void stack_empty(Stack* stk){
-    Node* curr = stk->head;
-    Node* prec = NULL;
+void linkedstack_empty(LinkedStack* stk){
+    StackNode* curr = stk->head;
+    StackNode* prec = NULL;
     while(curr != NULL){
         prec = curr;
         curr = curr->next;
@@ -48,41 +23,41 @@ void stack_empty(Stack* stk){
     stk->head = NULL;
 }
 
-size_t stack_size(Stack* stk){
+size_t linkedstack_size(LinkedStack* stk){
     return stk->size;
 }
 
-int stack_head(Stack* stk){
+int linkedstack_head(LinkedStack* stk){
     if(stk->size == 0){
         fprintf(stderr, "Error : Stack is empty\n");
     }
     return stk->head->val;
 }
 
-void stack_push(Stack* stk, int value){
-    Node* tmp = (Node*)malloc(sizeof(Node));
+void linkedstack_push(LinkedStack* stk, int value){
+    StackNode* tmp = malloc(sizeof(StackNode));
     tmp->val = value;
     tmp->next = stk->head;
     stk->head = tmp;
     stk->size++;
 }
 
-void stack_pop(Stack* stk){
+void linkedstack_pop(LinkedStack* stk){
     if(stk->size == 0){
         fprintf(stderr, "Error : Cannot pop, stack is empty\n");
     }
-    Node* tmp = stk->head;
+    StackNode* tmp = stk->head;
     stk->head = tmp->next;
     free(tmp);
     stk->size--;
 }
 
-int stack_is_empty(Stack* stk){
+int linkedstack_is_empty(LinkedStack* stk){
     return stk->size == 0;
 }
 
-void stack_print(Stack* stk){
-    Node* curr = stk->head;
+void linkedstack_print(LinkedStack* stk){
+    StackNode* curr = stk->head;
     if(curr == NULL){
         printf("{}\n");
         return;
@@ -95,15 +70,15 @@ void stack_print(Stack* stk){
     printf("%d}\n", curr->val);
 }
 
-int stack_is_same(Stack* stk1, Stack* stk2){
+int linkedstack_is_same(LinkedStack* stk1, LinkedStack* stk2){
     if(stk1 == stk2){
         return 1;
     }
     if(stk1->size != stk2->size){
         return 0;
     }
-    Node* curr1 = stk1->head;
-    Node* curr2 = stk2->head;
+    StackNode* curr1 = stk1->head;
+    StackNode* curr2 = stk2->head;
     while(curr1 != NULL || curr2 != NULL){
         if(curr1->val != curr2->val){
             return 0;
@@ -114,7 +89,7 @@ int stack_is_same(Stack* stk1, Stack* stk2){
     return 1;
 }
 
-void stack_free(Stack* stk){
-    stack_empty(stk);
+void linkedstack_free(LinkedStack* stk){
+    linkedstack_empty(stk);
     free(stk);
 }

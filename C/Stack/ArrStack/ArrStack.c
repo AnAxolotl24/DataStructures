@@ -32,7 +32,7 @@ void arrstack_free(ArrStack* stk){
     free(stk);
 }
 
-int arrstack_is_empty(ArrStack* stk){
+int arrstack_is_empty(const ArrStack* stk){
     if(stk == NULL){
         fprintf(stderr, "Error, couldn't check if stack is empty, stack is NULL");
         exit(EXIT_FAILURE);
@@ -90,7 +90,7 @@ void arrstack_shrink_to_size(ArrStack* stk){
     arrstack_reserve(stk, stk->size);
 }
 
-int arrstack_get_top(ArrStack* stk){
+int arrstack_get_top(const ArrStack* stk){
     if(stk == NULL){
         fprintf(stderr, "Error, couldn't get top element, stack is NULL");
         exit(EXIT_FAILURE);
@@ -102,7 +102,7 @@ int arrstack_get_top(ArrStack* stk){
     return stk->stack[stk->size-1];
 }
 
-size_t arrstack_get_size(ArrStack* stk){
+size_t arrstack_get_size(const ArrStack* stk){
     if(stk == NULL){
         fprintf(stderr, "Error, couldn't get size, stack is NULL");
         exit(EXIT_FAILURE);
@@ -110,7 +110,7 @@ size_t arrstack_get_size(ArrStack* stk){
     return stk->size;
 }
 
-size_t arrstack_get_capacity(ArrStack* stk){
+size_t arrstack_get_capacity(const ArrStack* stk){
     if(stk == NULL){
         fprintf(stderr, "Error, couldn't get capacity, stack is NULL");
         exit(EXIT_FAILURE);
@@ -141,7 +141,7 @@ void arrstack_push(ArrStack* stk, int x){
     stk->stack[stk->size++] = x;
 }
 
-void arrstack_display(ArrStack* stk){
+void arrstack_display(const ArrStack* stk){
     if(stk->size == 0){
         printf("[]\n");
         return;
@@ -153,7 +153,7 @@ void arrstack_display(ArrStack* stk){
     printf("%d]\n", stk->stack[0]);
 }
 
-int arrstack_is_similar(ArrStack* stk1, ArrStack* stk2){
+int arrstack_is_similar(const ArrStack* stk1, const ArrStack* stk2){
     if(stk1->size != stk2->size){
         return 0;
     }

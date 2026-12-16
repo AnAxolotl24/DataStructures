@@ -23,11 +23,11 @@ void linkedstack_empty(LinkedStack* stk){
     stk->head = NULL;
 }
 
-size_t linkedstack_size(LinkedStack* stk){
+size_t linkedstack_size(const LinkedStack* stk){
     return stk->size;
 }
 
-int linkedstack_head(LinkedStack* stk){
+int linkedstack_head(const LinkedStack* stk){
     if(stk->size == 0){
         fprintf(stderr, "Error : Stack is empty\n");
     }
@@ -52,11 +52,11 @@ void linkedstack_pop(LinkedStack* stk){
     stk->size--;
 }
 
-int linkedstack_is_empty(LinkedStack* stk){
+int linkedstack_is_empty(const LinkedStack* stk){
     return stk->size == 0;
 }
 
-void linkedstack_display(LinkedStack* stk){
+void linkedstack_display(const LinkedStack* stk){
     StackNode* curr = stk->head;
     if(curr == NULL){
         printf("[]\n");
@@ -70,7 +70,7 @@ void linkedstack_display(LinkedStack* stk){
     printf("%d]\n", curr->val);
 }
 
-int linkedstack_is_same(LinkedStack* stk1, LinkedStack* stk2){
+int linkedstack_is_same(const LinkedStack* stk1, const LinkedStack* stk2){
     if(stk1 == stk2){
         return 1;
     }

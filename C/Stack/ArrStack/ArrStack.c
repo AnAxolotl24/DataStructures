@@ -40,6 +40,10 @@ int arrstack_is_empty(ArrStack* stk){
     return (stk->size == 0);
 }
 
+void arrstack_empty(ArrStack* stk){
+    stk->size = 0;
+}
+
 void arrstack_reserve(ArrStack* stk, size_t k){
     if(stk == NULL){
         fprintf(stderr, "Error, couldn't reserve, stack is NULL");
@@ -98,6 +102,22 @@ int arrstack_get_top(ArrStack* stk){
     return stk->stack[stk->size-1];
 }
 
+size_t arrstack_get_size(ArrStack* stk){
+    if(stk == NULL){
+        fprintf(stderr, "Error, couldn't get size, stack is NULL");
+        exit(EXIT_FAILURE);
+    }
+    return stk->size;
+}
+
+size_t arrstack_get_capacity(ArrStack* stk){
+    if(stk == NULL){
+        fprintf(stderr, "Error, couldn't get capacity, stack is NULL");
+        exit(EXIT_FAILURE);
+    }
+    return stk->capacity;
+}
+
 void arrstack_pop(ArrStack* stk){
     if(stk == NULL){
         fprintf(stderr, "Error, couldn't pop, stack is NULL");
@@ -121,23 +141,37 @@ void arrstack_push(ArrStack* stk, int x){
     stk->stack[stk->size++] = x;
 }
 
-size_t arrstack_get_size(ArrStack* stk){
-    if(stk == NULL){
-        fprintf(stderr, "Error, couldn't get size, stack is NULL");
-        exit(EXIT_FAILURE);
+void arrstack_display(ArrStack* stk){
+    if(stk->size == 0){
+        printf("[]\n");
+        return;
     }
-    return stk->size;
+    printf("[");
+    for(size_t i = 1; i < stk->size; ++i){
+        printf("%d, ", stk->stack[stk->size - i]);
+    }
+    printf("%d]\n", stk->stack[0]);
 }
 
-size_t arrstack_get_capacity(ArrStack* stk){
-    if(stk == NULL){
-        fprintf(stderr, "Error, couldn't get capacity, stack is NULL");
-        exit(EXIT_FAILURE);
+int arrstack_is_similar(ArrStack* stk1, ArrStack* stk2){
+    if(stk1->size != stk2->size){
+        return 0;
     }
-    return stk->capacity;
+    for(size_t i = 0; i < stk1->size; ++i){
+        if(stk1->stack[i] != stk2->stack[i]){
+            return 0;
+        }
+    }
+    return 1;
 }
 
 int main(void){
-    printf("Hello world!\n");
+    ArrStack* stk = arrstack_initialize();
+    for(int i = 0; i < 16; ++i){
+        arrstack_push(stk, i);
+    }
+    arrstack_display(stk);
+    printf("capacity : %lld\n", arrstack_get_capacity(stk));
+    arrstack_free(stk);
     return 0;
 }

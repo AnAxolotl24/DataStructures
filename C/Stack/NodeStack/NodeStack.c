@@ -56,18 +56,18 @@ int linkedstack_is_empty(LinkedStack* stk){
     return stk->size == 0;
 }
 
-void linkedstack_print(LinkedStack* stk){
+void linkedstack_display(LinkedStack* stk){
     StackNode* curr = stk->head;
     if(curr == NULL){
-        printf("{}\n");
+        printf("[]\n");
         return;
     }
-    printf("{");
+    printf("[");
     while(curr->next != NULL){
         printf("%d, ", curr->val);
         curr = curr->next;
     }
-    printf("%d}\n", curr->val);
+    printf("%d]\n", curr->val);
 }
 
 int linkedstack_is_same(LinkedStack* stk1, LinkedStack* stk2){

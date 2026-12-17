@@ -1,11 +1,5 @@
 #include "Arrstack.h"
 
-typedef struct ArrStack{
-    size_t size;
-    size_t capacity;
-    int* stack;
-} ArrStack;
-
 ArrStack* arrstack_initialize(){
     ArrStack* res = malloc(sizeof(ArrStack));
     if(res == NULL){

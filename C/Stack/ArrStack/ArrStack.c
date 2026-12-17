@@ -1,5 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include "Arrstack.h"
 
 typedef struct ArrStack{
     size_t size;

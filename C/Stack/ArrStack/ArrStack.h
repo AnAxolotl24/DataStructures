@@ -10,8 +10,10 @@ typedef struct ArrStack{
     int* stack;
 } ArrStack;
 
-ArrStack* arrstack_initialize();
+void arrstack_initialize(ArrStack* stk);
+ArrStack* arrstack_pointer_initialize();
 void arrstack_free(ArrStack* stk);
+void arrstack_pointer_free(ArrStack* stk);
 int arrstack_is_empty(const ArrStack* stk);
 void arrstack_empty(ArrStack* stk);
 void arrstack_reserve(ArrStack* stk, size_t k);

@@ -1,6 +1,18 @@
 #include "Arrstack.h"
 
-ArrStack* arrstack_initialize(){
+#define INITIAL_CAPACITY 8
+
+void arrstack_initialize(ArrStack* stk){
+    stk->stack = malloc(sizeof(int) * INITIAL_CAPACITY);
+    if(stk->stack == NULL){
+        fprintf(stderr, "Error, couldn't initialize ArrStack, memory allocation failed\n");
+        exit(EXIT_FAILURE);
+    }
+    stk->size = 0;
+    stk->capacity = 8;
+}
+
+ArrStack* arrstack_pointer_initialize(){
     ArrStack* res = malloc(sizeof(ArrStack));
     if(res == NULL){
         fprintf(stderr, "Error, couldn't initialize ArrStack, memory allocation failed\n");
@@ -18,8 +30,19 @@ ArrStack* arrstack_initialize(){
 
 void arrstack_free(ArrStack* stk){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't free stack, stack is NULL");
-        exit(EXIT_FAILURE);
+        fprintf(stderr, "Warning, couldn't free stack, pointer to stack is NULL\n");
+        return;
+    }
+    free(stk->stack);
+    stk->stack = NULL;
+    stk->size = 0;
+    stk->capacity = 0;
+}
+
+void arrstack_pointer_free(ArrStack* stk){
+    if(stk == NULL){
+        fprintf(stderr, "Warning, couldn't free stack, stack is NULL\n");
+        return;
     }
     free(stk->stack);
     free(stk);
@@ -27,19 +50,23 @@ void arrstack_free(ArrStack* stk){
 
 int arrstack_is_empty(const ArrStack* stk){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't check if stack is empty, stack is NULL");
+        fprintf(stderr, "Error, couldn't check if stack is empty, pointer to stack is NULL\n");
         exit(EXIT_FAILURE);
     }
     return (stk->size == 0);
 }
 
 void arrstack_empty(ArrStack* stk){
+    if(stk == NULL){
+        fprintf(stderr, "Error, couldn't empty stack, pointer to stack is NULL\n");
+        exit(EXIT_FAILURE);
+    }
     stk->size = 0;
 }
 
 void arrstack_reserve(ArrStack* stk, size_t k){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't reserve, stack is NULL");
+        fprintf(stderr, "Error, couldn't reserve, pointer to stack is NULL\n");
         exit(EXIT_FAILURE);
     }
     if(stk->capacity == k){
@@ -69,7 +96,7 @@ void arrstack_reserve(ArrStack* stk, size_t k){
 
 void arrstack_resize(ArrStack* stk){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't resize, stack is NULL");
+        fprintf(stderr, "Error, couldn't resize, pointer to stack is NULL\n");
         exit(EXIT_FAILURE);
     }
     arrstack_reserve(stk, stk->capacity*2);
@@ -77,7 +104,7 @@ void arrstack_resize(ArrStack* stk){
 
 void arrstack_shrink_to_size(ArrStack* stk){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't shrink to size, stack is NULL");
+        fprintf(stderr, "Error, couldn't shrink to size, pointer to stack is NULL\n");
         exit(EXIT_FAILURE);
     }
     arrstack_reserve(stk, stk->size);
@@ -85,7 +112,7 @@ void arrstack_shrink_to_size(ArrStack* stk){
 
 int arrstack_get_top(const ArrStack* stk){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't get top element, stack is NULL");
+        fprintf(stderr, "Error, couldn't get top element, pointer to stack is NULL\n");
         exit(EXIT_FAILURE);
     }
     if(arrstack_is_empty(stk)){
@@ -97,7 +124,7 @@ int arrstack_get_top(const ArrStack* stk){
 
 size_t arrstack_get_size(const ArrStack* stk){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't get size, stack is NULL");
+        fprintf(stderr, "Error, couldn't get size, pointer to stack is NULL\n");
         exit(EXIT_FAILURE);
     }
     return stk->size;
@@ -105,7 +132,7 @@ size_t arrstack_get_size(const ArrStack* stk){
 
 size_t arrstack_get_capacity(const ArrStack* stk){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't get capacity, stack is NULL");
+        fprintf(stderr, "Error, couldn't get capacity, pointer to stack is NULL\n");
         exit(EXIT_FAILURE);
     }
     return stk->capacity;
@@ -113,7 +140,7 @@ size_t arrstack_get_capacity(const ArrStack* stk){
 
 void arrstack_pop(ArrStack* stk){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't pop, stack is NULL");
+        fprintf(stderr, "Error, couldn't pop, pointer to stack is NULL\n");
         exit(EXIT_FAILURE);
     }
     if(arrstack_is_empty(stk)){
@@ -125,7 +152,7 @@ void arrstack_pop(ArrStack* stk){
 
 void arrstack_push(ArrStack* stk, int x){
     if(stk == NULL){
-        fprintf(stderr, "Error, couldn't push, stack is NULL");
+        fprintf(stderr, "Error, couldn't push, pointer to stack is NULL\n");
         exit(EXIT_FAILURE);
     }
     if(stk->size == stk->capacity){
@@ -159,12 +186,12 @@ int arrstack_is_similar(const ArrStack* stk1, const ArrStack* stk2){
 }
 
 int main(void){
-    ArrStack* stk = arrstack_initialize();
+    ArrStack* stk = arrstack_pointer_initialize();
     for(int i = 0; i < 16; ++i){
         arrstack_push(stk, i);
     }
     arrstack_display(stk);
     printf("capacity : %lld\n", arrstack_get_capacity(stk));
-    arrstack_free(stk);
+    arrstack_pointer_free(stk);
     return 0;
 }

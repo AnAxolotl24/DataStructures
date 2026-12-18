@@ -14,7 +14,10 @@ typedef struct LinkedStack{
     StackNode* head;
 } LinkedStack;
 
-LinkedStack* linkedstack_initialize();
+LinkedStack* linkedstack_pointer_initialize();
+void linkedstack_initialize(LinkedStack* stk);
+void linkedstack_free(LinkedStack* stk);
+void linkedstack_pointer_free(LinkedStack* stk);;
 void linkedstack_empty(LinkedStack* stk);
 size_t linkedstack_size(const LinkedStack* stk);
 int linkedstack_head(const LinkedStack* stk);

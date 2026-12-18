@@ -3,12 +3,12 @@
 HashTable* initialize_hashtable(size_t len){
     HashTable* res = (HashTable*)malloc(sizeof(*res));
     if(res == NULL){
-        fprintf(stderr, "Memory allocation for hash table failed\n");
+        fprintf(stderr, "Error : couldn't initialize hashtable pointer, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     res->arr = (Entry**)malloc(sizeof(*res->arr) * len);
     if(res->arr == NULL){
-        fprintf(stderr, "Memory allocation for array failed\n");
+        fprintf(stderr, "Error : couldn't initialize hashtable pointer, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     for(size_t i = 0; i < len; ++i){
@@ -30,6 +30,10 @@ void free_entry(Entry* first){
 }
 
 void hashtable_free(HashTable* hash){
+    if(hash == NULL){
+        fprintf(stderr, "Error : couldn't free hashtable pointer, hashtable pointer given is NULL\n");
+        return;
+    }
     for(size_t i = 0; i < hash->length; ++i){
         free_entry(hash->arr[i]);
     }
@@ -111,7 +115,7 @@ char* hashtable_duplicate_key(char* key){
     return duped_key;
 }
 
-int is_same_string(char* str1, char* str2){
+static int is_same_string(char* str1, char* str2){
     size_t i = 0;
     while(str1[i] != '\0' && str2[i] != '\0'){
         if(str1[i] != str2[i]){
@@ -195,9 +199,10 @@ int hashtable_get(HashTable* hash, char* key){
         }
         curr = curr->next;
     }
-    printf("Error : key has no initialized value for key=");
+    printf("Error : couldn't get value, key has no initialized value for key=");
     display_string(key);
-    exit(EXIT_FAILURE);
+    printf("\n");
+    return 0;
 }
 
 void hashtable_display(HashTable* hash){

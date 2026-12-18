@@ -1,7 +1,21 @@
 #include "LinkedList.h"
 
-LinkedList* LinkedList_initialization(){
-    LinkedList* res = (LinkedList*)malloc(sizeof(LinkedList));
+void LinkedList_initialization(LinkedList* res){
+    if(res == NULL){
+        fprintf(stderr, "Error, couldn't initialize LinkedList, pointer to LinkedList is NULL\n");
+        return;
+    }
+    res->head = NULL;
+    res->tail = NULL;
+    res->length = 0;
+}
+
+LinkedList* LinkedList_pointer_initialization(){
+    LinkedList* res = malloc(sizeof(LinkedList));
+    if(res == NULL){
+        fprintf(stderr, "Error, couldn't initialize LinkedList pointer, memory allocation failed\n");
+        return NULL;
+    }
     res->head = NULL;
     res->tail = NULL;
     res->length = 0;
@@ -9,6 +23,24 @@ LinkedList* LinkedList_initialization(){
 }
 
 void LinkedList_free(LinkedList* lst){
+    if(lst == NULL){
+        fprintf(stderr, "Error, couldn't free LinkedList, pointer to LinkedList is NULL\n");
+        return;
+    }
+    ListNode* curr = lst->head;
+    ListNode* prev = NULL;
+    while(curr != NULL){
+        prev = curr;
+        curr = curr->next;
+        free(prev);
+    }
+}
+
+void LinkedList_pointer_free(LinkedList* lst){
+    if(lst == NULL){
+        fprintf(stderr, "Error, couldn't free LinkedList pointer, pointer to LinkedList is NULL\n");
+        return;
+    }
     ListNode* curr = lst->head;
     ListNode* prev = NULL;
     while(curr != NULL){
@@ -20,16 +52,16 @@ void LinkedList_free(LinkedList* lst){
 }
 
 static ListNode* node_int(int* value){
-    ListNode* node = (ListNode*)malloc(sizeof(*node));
+    ListNode* node = malloc(sizeof(*node));
     if(node == NULL){
-        fprintf(stderr, "Error : cannot make node, memory allocation failed\n");
+        fprintf(stderr, "Error : couldn't make node, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     node->next = NULL;
     node->type = INT;
-    int* val = (int*)malloc(sizeof(int));
+    int* val = malloc(sizeof(int));
     if(val == NULL){
-        fprintf(stderr, "Error : cannot make node, memory allocation failed\n");
+        fprintf(stderr, "Error : couldn't make node, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     *val = *value;
@@ -38,16 +70,16 @@ static ListNode* node_int(int* value){
 }
 
 static ListNode* node_char(char* value){
-    ListNode* node = (ListNode*)malloc(sizeof(*node));
+    ListNode* node = malloc(sizeof(*node));
     if(node == NULL){
-        fprintf(stderr, "Error : cannot make node, memory allocation failed\n");
+        fprintf(stderr, "Error : couldn't make node, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     node->next = NULL;
     node->type = CHAR;
-    char* val = (char*)malloc(sizeof(char));
+    char* val = malloc(sizeof(char));
     if(val == NULL){
-        fprintf(stderr, "Error : cannot make node, memory allocation failed\n");
+        fprintf(stderr, "Error : couldn't make node, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     *val = *value;
@@ -56,16 +88,16 @@ static ListNode* node_char(char* value){
 }
 
 static ListNode* node_float(float* value){
-    ListNode* node = (ListNode*)malloc(sizeof(*node));
+    ListNode* node = malloc(sizeof(*node));
     if(node == NULL){
-        fprintf(stderr, "Error : cannot make node, memory allocation failed\n");
+        fprintf(stderr, "Error : couldn't make node, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     node->next = NULL;
     node->type = FLOAT;
-    float* val = (float*)malloc(sizeof(float));
+    float* val = malloc(sizeof(float));
     if(val == NULL){
-        fprintf(stderr, "Error : cannot make node, memory allocation failed\n");
+        fprintf(stderr, "Error : couldn't make node, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     *val = *value;
@@ -74,6 +106,14 @@ static ListNode* node_float(float* value){
 }
 
 void LinkedList_addend(LinkedList* lst, void* value, Type type){
+    if(lst == NULL){
+        fprintf(stderr, "Error, couldn't add to end, pointer to LinkedList is NULL\n");
+        return;
+    }
+    if(value == NULL){
+        fprintf(stderr, "Error, couldn't add to end, pointer to element to add is NULL\n");
+        return;
+    }
     ListNode* res = NULL;
     switch(type){
         case INT:
@@ -86,8 +126,8 @@ void LinkedList_addend(LinkedList* lst, void* value, Type type){
             res = node_float((float*)value);
             break;
         default:
-            fprintf(stderr, "Error : cannot add to list, type is not supported \n");
-            exit(EXIT_FAILURE);
+            fprintf(stderr, "Error : cannot add to list, type is not supported\n");
+            return;
     }
     if(lst->tail != NULL){
         lst->tail->next = res;
@@ -96,11 +136,18 @@ void LinkedList_addend(LinkedList* lst, void* value, Type type){
         lst->head = res;
         lst->tail = res;
     }
-    
     ++lst->length;
 }
 
 void LinkedList_addfirst(LinkedList* lst, void* value, Type type){
+    if(lst == NULL){
+        fprintf(stderr, "Error, couldn't add to first, pointer to LinkedList is NULL\n");
+        return;
+    }
+    if(value == NULL){
+        fprintf(stderr, "Error, couldn't add to first, pointer to element to add is NULL\n");
+        return;
+    }
     ListNode* res = NULL;
     switch(type){
         case INT:
@@ -113,8 +160,8 @@ void LinkedList_addfirst(LinkedList* lst, void* value, Type type){
             res = node_float((float*)value);
             break;
         default:
-            fprintf(stderr, "Error : cannot add to list, type is not supported \n");
-            exit(EXIT_FAILURE);
+            fprintf(stderr, "Error : couldn't add to LinkedList, type is not supported\n");
+            return;
     }
     res->next = lst->head;
     lst->head = res;
@@ -122,6 +169,10 @@ void LinkedList_addfirst(LinkedList* lst, void* value, Type type){
 }
 
 void LinkedList_display(LinkedList* lst){
+    if(lst == NULL){
+        fprintf(stderr, "Error, couldn't display LinkedList, pointer to LinkedList is NULL\n");
+        return;
+    }
     ListNode* curr = lst->head;
     printf("[");
     while(curr != NULL){
@@ -142,10 +193,18 @@ void LinkedList_display(LinkedList* lst){
 }
 
 size_t LinkedList_get_size(LinkedList* lst){
+    if(lst == NULL){
+        fprintf(stderr, "Error, couldn't get size, pointer to LinkedList is NULL\n");
+        exit(EXIT_FAILURE);
+    }
     return lst->length;
 }
 
 static int node_is_similar(ListNode* node1, ListNode* node2){
+    if(node1 == NULL || node2 == NULL){
+        fprintf(stderr, "Warning, one or both of the ListNodes pointer given to compare is NULL\n");
+        return (node1 == node2);
+    }
     if(node1->type != node2->type){
         return 0;
     }else{
@@ -164,6 +223,10 @@ static int node_is_similar(ListNode* node1, ListNode* node2){
 }
 
 int LinkedList_is_similar(LinkedList* lst1, LinkedList* lst2){
+    if(lst1 == NULL || lst2 == NULL){
+        fprintf(stderr, "Warning, one or both of the LinkedList pointer given is NULL\n");
+        return (lst1 == lst2);
+    }
     if(lst1->length != lst2->length){
         return 0;
     }
@@ -178,20 +241,3 @@ int LinkedList_is_similar(LinkedList* lst1, LinkedList* lst2){
     }
     return (curr1 == curr2);
 }
-
-/*
-int main(void){
-    LinkedList* test = LinkedList_initialization();
-    int a = 4;
-    float b = 2.75;
-    char s = 'c';
-    int c = 10;
-    LinkedList_addfirst(&a, INT, test);
-    LinkedList_addfirst(&b, FLOAT, test);
-    LinkedList_addfirst(&s, CHAR, test);
-    LinkedList_addfirst(&c, INT, test);
-    LinkedList_display(test);
-    LinkedList_free(test);
-    return 0;
-}
-*/

@@ -16,7 +16,10 @@ typedef struct LinkedList{
     size_t length;
 }LinkedList;
 
-LinkedList* LinkedList_initialization();
+void LinkedList_initialization(LinkedList* res);
+LinkedList* LinkedList_pointer_initialization();
+void LinkedList_free(LinkedList* lst);
+void LinkedList_pointer_free(LinkedList* lst);
 void LinkedList_free(LinkedList* lst);
 void LinkedList_addend(LinkedList* lst, void* value, Type type);
 void LinkedList_addfirst(LinkedList* lst, void* value, Type type);

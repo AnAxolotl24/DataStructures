@@ -8,7 +8,7 @@ DArray* initialize_array(){
     }
     res->arr = (int*)malloc(sizeof(int) * 8);
     if(res->arr == NULL){
-        fprintf(stderr, "Error : DArray (int*) component initialization failed\n");
+        fprintf(stderr, "Error : couldn't initialize DArray, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     res->capacity = 8;
@@ -18,9 +18,9 @@ DArray* initialize_array(){
 }
 
 void resize_array(DArray* darr){
-    int* temp = (int*)malloc(sizeof(int) * darr->capacity * 2);
+    int* temp = malloc(sizeof(int) * darr->capacity * 2);
     if(temp == NULL){
-        fprintf(stderr, "Error : Resizing array failed, new array couldn't be initialized\n");
+        fprintf(stderr, "Error : couldn't resize array, memory allocation failed\n");
         exit(EXIT_FAILURE);
     }
     darr->capacity *= 2;

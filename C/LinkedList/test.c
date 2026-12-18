@@ -13,8 +13,8 @@ static ListNode* ListNode_initialization(void* x, Type t){
 }
 
 void test_is_similar(){
-    LinkedList* lst1 = LinkedList_initialization();
-    LinkedList* lst2 = LinkedList_initialization();
+    LinkedList* lst1 = LinkedList_pointer_initialization();
+    LinkedList* lst2 = LinkedList_pointer_initialization();
     int a = 5;
     float b = 2.5;
     char c = 'c';
@@ -43,12 +43,12 @@ void test_is_similar(){
         fprintf(stderr, "Test similar failed\n");
         exit(EXIT_FAILURE);
     }
-    LinkedList_free(lst1);
-    LinkedList_free(lst2);
+    LinkedList_pointer_free(lst1);
+    LinkedList_pointer_free(lst2);
 }
 
 void test_get_size(){
-    LinkedList* lst = LinkedList_initialization();
+    LinkedList* lst = LinkedList_pointer_initialization();
     lst->length = 2;
     if(LinkedList_get_size(lst) != 2){
         fprintf(stderr, "Error : get_size function test failed\n");
@@ -69,12 +69,12 @@ void test_get_size(){
         fprintf(stderr, "Error : get_size function test failed\n");
         exit(EXIT_FAILURE);
     }
-    free(lst);
+    LinkedList_pointer_free(lst);
 }
 
 void test_add_first(){
-    LinkedList* lst1 = LinkedList_initialization();
-    LinkedList* lst2 = LinkedList_initialization();
+    LinkedList* lst1 = LinkedList_pointer_initialization();
+    LinkedList* lst2 = LinkedList_pointer_initialization();
 
     int a = 48;
     int b = 57;
@@ -108,13 +108,13 @@ void test_add_first(){
         fprintf(stderr, "Error : add first function test failed\n");
         exit(EXIT_FAILURE);
     }
-    LinkedList_free(lst1);
-    LinkedList_free(lst2);
+    LinkedList_pointer_free(lst1);
+    LinkedList_pointer_free(lst2);
 }
 
 void test_add_last(){
-    LinkedList* lst1 = LinkedList_initialization();
-    LinkedList* lst2 = LinkedList_initialization();
+    LinkedList* lst1 = LinkedList_pointer_initialization();
+    LinkedList* lst2 = LinkedList_pointer_initialization();
     int a = 48;
     int b = 57;
     char c = 'c';
@@ -147,8 +147,8 @@ void test_add_last(){
         fprintf(stderr, "Error : add last function test failed\n");
         exit(EXIT_FAILURE);
     }
-    LinkedList_free(lst1);
-    LinkedList_free(lst2);
+    LinkedList_pointer_free(lst1);
+    LinkedList_pointer_free(lst2);
 }
 
 int main(void){

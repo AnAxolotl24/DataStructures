@@ -55,6 +55,10 @@ size_t pow_rec(size_t x, size_t n){
 }
 
 size_t hash_division(char* key, size_t len){
+    if(key == NULL){
+        fprintf(stderr, "Error, couldn't hash, pointer to key is NULL\n");
+        exit(EXIT_FAILURE);
+    }
     size_t key_value = 0;
     size_t i = 0;
     while(key[i] != '\0'){
@@ -74,6 +78,10 @@ int power_of_2_of_uint(size_t x){
 }
 
 size_t hash_multiplication(char* key, size_t len){
+    if(key == NULL){
+        fprintf(stderr, "Error, couldn't hash, pointer to key is NULL\n");
+        exit(EXIT_FAILURE);
+    }
     const size_t s = 2654435769; //s such that s/2^32 = A is close to golden ratio
     size_t key_value = 0;
     size_t i = 0;
@@ -97,6 +105,10 @@ size_t hash_multiplication(char* key, size_t len){
 }
 
 char* hashtable_duplicate_key(char* key){
+    if(key == NULL){
+        fprintf(stderr, "Error, couldn't duplicate key, pointer to key is NULL\n");
+        exit(EXIT_FAILURE);
+    }
     size_t len = 0;
     size_t i = 0;
     while(key[i] != '\0'){
@@ -116,6 +128,10 @@ char* hashtable_duplicate_key(char* key){
 }
 
 static int is_same_string(char* str1, char* str2){
+    if(str1 == NULL ||str2 == NULL){
+        fprintf(stderr, "Warning, one of the compared string is NULL\n");
+        return (str1 == str2);
+    }
     size_t i = 0;
     while(str1[i] != '\0' && str2[i] != '\0'){
         if(str1[i] != str2[i]){
@@ -131,7 +147,7 @@ void hashtable_insert(HashTable* hash, char* key, int value){
     if(hash->arr[index] == NULL){
         Entry* res = (Entry*)malloc(sizeof(*res));
         if(res == NULL){
-            fprintf(stderr, "Error : cannot insert in hashtable, failed to initialize Entry in memory\n");
+            fprintf(stderr, "Error : couldn't insert in hashtable, failed to initialize Entry in memory\n");
             exit(EXIT_FAILURE);
         }
         res->value = value;
@@ -191,6 +207,10 @@ static void display_linked_list(Entry* first){
 }
 
 int hashtable_get(HashTable* hash, char* key){
+    if(hash == NULL){
+        fprintf(stderr, "Error : couldn't get hashtable data, hashtable pointer given is NULL\n");
+        exit(EXIT_FAILURE);
+    }
     size_t index = hash_division(key, hash->length);
     Entry* curr = hash->arr[index];
     while(curr != NULL){
@@ -206,6 +226,10 @@ int hashtable_get(HashTable* hash, char* key){
 }
 
 void hashtable_display(HashTable* hash){
+    if(hash == NULL){
+        fprintf(stderr, "Error : couldn't free hashtable pointer, hashtable pointer given is NULL\n");
+        return;
+    }
     printf("{");
     for(size_t i = 0; i < hash->length; ++i){
         display_linked_list(hash->arr[i]);
@@ -214,6 +238,10 @@ void hashtable_display(HashTable* hash){
 }
 
 int hashtable_is_empty(HashTable* hash){
+    if(hash == NULL){
+        fprintf(stderr, "Error : couldn't check if hashtable is empty, hashtable pointer given is NULL\n");
+        return  1;
+    }
     for(size_t i = 0; i < hash->length; ++i){
         if(hash->arr[i] != NULL){
             return 1;
@@ -223,10 +251,18 @@ int hashtable_is_empty(HashTable* hash){
 }
 
 int hashtable_get_size(HashTable* hash){
+    if(hash == NULL){
+        fprintf(stderr, "Error : couldn't get hashtable size, hashtable pointer given is NULL\n");
+        return 0;
+    }
     return hash->length;
 }
 
 int hashtable_contains(HashTable* hash, char* key){
+    if(hash == NULL){
+        fprintf(stderr, "Error : couldn't check if hashtable contains key, hashtable pointer given is NULL\n");
+        return 0;
+    }
     Entry* curr = hash->arr[hash_division(key, hash->length)];
     while(curr != NULL){
         if(is_same_string(curr->key, key)){

@@ -274,6 +274,10 @@ int hashtable_contains(HashTable* hash, char* key){
 }
 
 void hashtable_remove(HashTable* hash, char* key){
+    if(hash == NULL){
+        fprintf(stderr, "Error : couldn't remove from hashtable, hashtable pointer given is NULL\n");
+        return;
+    }
     size_t index = hash_division(key, hash->length);
     Entry* curr = hash->arr[index];
     Entry* prev = NULL;
@@ -293,6 +297,10 @@ void hashtable_remove(HashTable* hash, char* key){
 }
 
 void hashtable_clear(HashTable* hash){
+    if(hash == NULL){
+        fprintf(stderr, "Error : couldn't clear hashtable, hashtable pointer given is NULL\n");
+        return;
+    }
     Entry* curr = NULL;
     for(size_t i = 0; i < hash->length; ++i){
         curr = hash->arr[i];
@@ -310,6 +318,10 @@ static void count_linked_list_length(Entry* head, size_t* acc){
 }
 
 float hashtable_get_load_factor(HashTable* hash){
+    if(hash == NULL){
+        fprintf(stderr, "Error : couldn't get hashtable load factor, hashtable pointer given is NULL\n");
+        return 0.0;
+    }
     size_t total = hash->length;
     size_t n_elem = 0;
     for(size_t i = 0; i < hash->length; ++i){
@@ -317,7 +329,6 @@ float hashtable_get_load_factor(HashTable* hash){
     }
     return (float)n_elem/total;
 }
-
 
 int main(void){
     HashTable* htbl = initialize_hashtable(103);

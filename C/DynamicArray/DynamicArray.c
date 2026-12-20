@@ -18,6 +18,10 @@ DArray* initialize_array(){
 }
 
 void resize_array(DArray* darr){
+    if(darr == NULL){
+        fprintf(stderr, "Error : couldn't resize array, dynamic array pointer is NULL\n");
+        return;
+    }
     int* temp = malloc(sizeof(int) * darr->capacity * 2);
     if(temp == NULL){
         fprintf(stderr, "Error : couldn't resize array, memory allocation failed\n");

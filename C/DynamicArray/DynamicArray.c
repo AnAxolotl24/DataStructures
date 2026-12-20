@@ -36,6 +36,10 @@ void resize_array(DArray* darr){
 }
 
 int get_arr_val(DArray* darr, size_t k){
+    if(darr == NULL){
+        fprintf(stderr, "Error : couldn't get value, dynamic array pointer is NULL\n");
+        exit(EXIT_FAILURE);;
+    }
     if(k >= darr->size){
         printf("Error : index out of range\n");
         return -1;
